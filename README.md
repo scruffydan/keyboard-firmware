@@ -1,13 +1,16 @@
 # keyboard-firmware
 
-Firmware keymaps for two Keychron keyboards.
+Firmware keymaps for two Keychron keyboards and a Karabiner-Elements profile for macOS.
 
-- [Keychron Q1](q1/README.md) contains the QMK keymap, configuration, and build rules, with build instructions.
-- [Keychron B1 Pro](b1-pro/README.md) contains the ZMK keymap generator, Launcher support, and build and recovery instructions for the Q1-style shortcuts.
+| Configuration | Files and setup |
+| --- | --- |
+| Keychron Q1 | [QMK keymap and build instructions](q1/README.md) |
+| Keychron B1 Pro | [ZMK keymap generator, Launcher support, build and recovery instructions](b1-pro/README.md) |
+| Karabiner-Elements | [macOS profile](karabiner/karabiner.json) and [installation instructions](#install-the-profile) |
 
-## Typing shortcuts
+## Firmware typing shortcuts
 
-These bindings work in both Mac and Windows layouts.
+Both keyboards support these bindings in their Mac and Win layouts.
 
 | Action | Q1 | B1 Pro |
 | --- | --- | --- |
@@ -73,3 +76,23 @@ to match your keyboard's USB PID to its revision and layout.
   and hold **Fn + minus** for three seconds to enter the bootloader. This
   binding is built into the keymap for all six supported PIDs, and a Launcher
   keymap reset restores it. See [Install and recover](b1-pro/README.md#install-and-recover).
+
+## Karabiner-Elements
+
+| Key | Output |
+| --- | --- |
+| Caps Lock | Tap for Escape. Hold as a modifier for Left Ctrl. |
+| Right Shift | Tap or hold for Right Shift. Double-tap within 200 ms for Caps Lock. |
+| F3 | Mission Control |
+| Ctrl + C / V / X | The optional Command-key mappings for copy, paste, and cut are disabled. |
+
+The Caps Lock rule excludes the Q1 (vendor ID 13364, product ID 257), which
+handles that binding in firmware. The Right Shift rule applies across devices.
+
+### Install the profile
+
+Installing the [macOS profile](karabiner/karabiner.json) replaces all active
+Karabiner-Elements profiles on the Mac.
+
+1. Back up your existing `~/.config/karabiner/karabiner.json` if present.
+2. Copy `karabiner/karabiner.json` from this repository to that path.
