@@ -16,7 +16,9 @@ does not work with it. Use Left Ctrl instead.
 
 The **Mac/Win** switch sets the layout when the keyboard starts and whenever
 you move it. In the Win layout the bottom-row modifiers light white. Holding
-Fn lights the keys that have an Fn assignment blue.
+Fn lights the keys that have an Fn assignment blue. **Fn + Tab** or
+**Fn + press the knob** toggles the backlight and all three indicators
+(Caps Lock, Win layout, and Fn) together.
 
 ## Build
 

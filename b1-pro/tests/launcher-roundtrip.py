@@ -111,6 +111,10 @@ def check(elf):
     for position, binding in enumerate(defaults):
         assert restored[position] == rotated.get(binding, binding), ("restore", position, binding)
 
+    # A user may reset after an older saved layer overrides the new shortcuts.
+    restarted.call("dynamic_keymap_reset", 0)
+    assert restarted.bindings() == reset, "reset after loading saved remaps"
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
