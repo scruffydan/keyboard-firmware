@@ -84,24 +84,36 @@ The build produces `$config/build/zephyr/zmk.uf2`.
 1. Save the stock UF2 for your PID and use **Keymap → Export** in Launcher to
    save your current layers. Export macros separately if you use them.
 2. With USB connected and the switches set to **Cable** and **Win**, hold
-   **Fn + minus** for three seconds to enter the bootloader. The generated
-   keymap assigns this shortcut on every supported PID. The firmware also
-   supports Launcher's bootloader command over USB.
+   **Fn + minus** for three seconds to enter the bootloader. If the current
+   keymap lacks this shortcut, use Launcher's bootloader command over USB.
 3. Copy the matching UF2 to the `NRF52BOOT` volume. The volume ejects as the
    keyboard reboots. Use the matching stock UF2 in the same way for recovery.
    After restoring stock firmware, import the keymap backup for stock firmware.
    [Keychron's flashing guide](https://www.keychron.com/blogs/archived/how-to-use-the-launcher-web-app-or-manually-flash-firmware-for-your-b-pro-series-keyboard)
-4. Reconnect in Launcher and check both layouts. When restoring saved remaps,
-   keep the new bindings in the import file. A full import replaces the saved
-   layer assignments. Restart the keyboard and check that the assignments stick.
+4. Reconnect in Launcher and export the active keymap. The keyboard can load
+   saved layers from before the flash, even if you haven't imported anything.
+   Check the seven positions below before relying on the recovery shortcut.
 
-Launcher may display the three bindings as `CUSTOM(64)`, `CUSTOM(65)`,
-and `CUSTOM(66)`. Their export codes are `0x7E40` for Caps Lock,
-`0x7E41` for Right Shift, and `0x7E42` for Fn + Left. Use each code in
-both OS layouts. Keep code `0x7E03` on **minus** in the Win Fn layer so
-**Fn + minus** stays available for recovery. A Launcher keymap reset restores
-it. Keychron's source leaves that slot transparent on `0x0711` and `0x0712`,
-so the generator adds it there.
+| Layer | Key | Export code | Launcher may show |
+| --- | --- | --- | --- |
+| Mac and Win | Caps Lock | `0x7E40` | `CUSTOM(64)` |
+| Mac and Win | Right Shift | `0x7E41` | `CUSTOM(65)` |
+| Mac Fn and Win Fn | Left | `0x7E42` | `CUSTOM(66)` |
+| Win Fn | Minus | `0x7E03` | — |
+
+If any codes are missing, choose how to restore them.
+
+- **Keep personal remaps.** Edit a copy of the export that contains your remaps.
+  Set the seven positions above and import the copy. A full import replaces
+  all four layers. Keep the original backup for stock firmware.
+- **Use the compiled defaults.** After backing up, reset the keymap in Launcher.
+  This discards saved key assignments and restores the shortcuts, including
+  **Fn + minus** on `0x0711` and `0x0712`, where Keychron's source leaves
+  that position transparent.
+
+Wait at least two seconds after the last change so the firmware can save it.
+Then power-cycle the keyboard and check the codes again. Test the typing
+shortcuts in both layouts.
 
 ## Verified hardware
 
