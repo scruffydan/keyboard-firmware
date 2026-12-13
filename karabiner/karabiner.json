@@ -14,8 +14,13 @@
                   {
                     "identifiers": [
                       {
-                        "description": "Keychron Q1. This is handled by QMK",
+                        "description": "Keychron Q1 v1 ANSI knob (0x0101)",
                         "product_id": 257,
+                        "vendor_id": 13364
+                      },
+                      {
+                        "description": "Keychron Q1 v2 ANSI knob (0x0107)",
+                        "product_id": 263,
                         "vendor_id": 13364
                       },
                       {
