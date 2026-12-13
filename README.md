@@ -86,8 +86,11 @@ to match your keyboard's USB PID to its revision and layout.
 | F3 | Mission Control |
 | Ctrl + C / V / X | The optional Command-key mappings for copy, paste, and cut are disabled. |
 
-The Caps Lock rule excludes the Q1 (vendor ID 13364, product ID 257), which
-handles that binding in firmware. The Right Shift rule applies across devices.
+The Caps Lock rule skips the Q1 v1 ANSI knob (vendor ID 13364, product ID 257)
+and all six [supported B1 Pro models](b1-pro/README.md#identify-the-keyboard).
+This lets double-tapping Right Shift in firmware send Caps Lock without
+Karabiner turning it into Escape. The exclusions also apply to matching
+keyboards running stock firmware. The Right Shift rule applies across devices.
 
 ### Install the profile
 

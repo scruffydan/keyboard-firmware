@@ -17,6 +17,36 @@
                         "description": "Keychron Q1. This is handled by QMK",
                         "product_id": 257,
                         "vendor_id": 13364
+                      },
+                      {
+                        "description": "Keychron B1 Pro ANSI (0x0711)",
+                        "product_id": 1809,
+                        "vendor_id": 13364
+                      },
+                      {
+                        "description": "Keychron B1 Pro ISO (0x0712)",
+                        "product_id": 1810,
+                        "vendor_id": 13364
+                      },
+                      {
+                        "description": "Keychron B1 Pro JIS (0x0713)",
+                        "product_id": 1811,
+                        "vendor_id": 13364
+                      },
+                      {
+                        "description": "Keychron B1 Pro ANSI (0x071a)",
+                        "product_id": 1818,
+                        "vendor_id": 13364
+                      },
+                      {
+                        "description": "Keychron B1 Pro ISO (0x071b)",
+                        "product_id": 1819,
+                        "vendor_id": 13364
+                      },
+                      {
+                        "description": "Keychron B1 Pro JIS (0x071c)",
+                        "product_id": 1820,
+                        "vendor_id": 13364
                       }
                     ],
                     "type": "device_unless"
