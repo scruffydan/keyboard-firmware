@@ -122,6 +122,11 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
 
 // RGB Indicator Settings
 bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
+    // The Q1 backlight toggle clears the LEDs but leaves the matrix running.
+    if (rgb_matrix_get_flags() == LED_FLAG_NONE) {
+        return false;
+    }
+
     // Set Caps Lock indicator for non-modifier keys
     if (host_keyboard_led_state().caps_lock) {
         for (uint8_t i = led_min; i < led_max; i++) {
